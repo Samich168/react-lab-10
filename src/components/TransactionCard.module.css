@@ -1,0 +1,16 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.info { flex: 1 1 180px; min-width: 0; }
+.info h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.info p { margin: 0; color: var(--muted); font-size: .9rem; }
+.amount { display: flex; flex-direction: column; gap: .25rem; max-width: 100%; overflow-wrap: anywhere; }
+.amount span { color: var(--muted); font-size: .85rem; }
+.expense { color: var(--danger); }
+.income { color: var(--accent); }

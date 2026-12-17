@@ -1,0 +1,4 @@
+.fields { display: flex; flex-direction: column; gap: .75rem; }
+.fields label { display: flex; min-width: 0; flex-direction: column; gap: .3rem; }
+.range { display: flex; gap: .6rem; }
+.range label { flex: 1 1 0; }

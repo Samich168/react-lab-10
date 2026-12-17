@@ -1,0 +1,4 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--gap); }
+.list { display: flex; flex-direction: column; gap: .6rem; padding: 0; margin: 0; list-style: none; }
+.list li { display: flex; flex-wrap: wrap; gap: .3rem .8rem; padding-block: .6rem; border-bottom: 1px solid var(--border); }
+.list li strong { flex: 1 1 130px; overflow-wrap: anywhere; }

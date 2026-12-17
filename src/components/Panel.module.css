@@ -1,0 +1,16 @@
+.panel {
+  min-width: 0;
+  padding: var(--gap);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.muted { color: var(--muted); }
+.error { margin: .25rem 0 0; color: var(--danger); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: 1rem; }
+.primary { background: var(--accent); color: #fff; }
+.danger { color: var(--danger); border-color: var(--danger); }
+.detail { max-width: 700px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: .9rem; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: .2rem 0 0; overflow-wrap: anywhere; }

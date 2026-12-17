@@ -1,0 +1,20 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(235px, 1fr) minmax(0, 2.2fr);
+  grid-template-areas: 'summary summary' 'filters operations';
+  align-items: start;
+  gap: var(--gap);
+}
+.summary { grid-area: summary; }
+.filters { grid-area: filters; min-width: 0; }
+.operations { grid-area: operations; }
+.summary p, .operations p { margin-block: .6rem; }
+.totals { display: flex; flex-wrap: wrap; gap: .8rem 2rem; margin: 0; }
+.totals div { min-width: 0; }
+.totals dt { color: var(--muted); }
+.totals dd { margin: .2rem 0 0; font-size: 1.15rem; font-weight: 650; overflow-wrap: anywhere; }
+.cards { display: flex; flex-direction: column; gap: .65rem; }
+
+@media (max-width: 680px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'summary' 'filters' 'operations'; }
+}
