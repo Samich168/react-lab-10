@@ -1,6 +1,5 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { searchTransactions } from '../api/transactionsApi.js';
 import RequestState from '../components/RequestState.jsx';
 import TransactionCard from '../components/TransactionCard.jsx';
 import TransactionFilters from '../components/TransactionFilters.jsx';
@@ -16,36 +15,33 @@ export default function DashboardPage() {
   const { transactions } = useFinanceContext();
   const [params, setParams] = useSearchParams();
   const location = useLocation();
-  const q = params.get('q') ?? '';
-  const type = params.get('type') ?? '';
-  const category = params.get('category') ?? '';
-  const status = params.get('status') ?? '';
-  const min = params.get('min') ?? '';
-  const max = params.get('max') ?? '';
+  const filters = Object.fromEntries(params);
+  const { q = '', type, category, status, min = '', max = '' } = filters;
   const rangeError = validateRange(min, max);
-
-  const trimmedQuery = q.trim();
-  // Новый ввод получает свой объект, даже если его текст совпал со старым запросом.
-  const query = useMemo(() => ({ text: trimmedQuery }), [trimmedQuery]);
-  const debouncedQuery = useDebounce(query, 300);
-  const load = useCallback((signal) =>
-    searchTransactions(transactions, debouncedQuery.text, signal), [transactions, debouncedQuery]);
-  const request = useRequest(query === debouncedQuery ? load : null);
+  const query = useDebounce(q, 300);
+  const request = useRequest({ query });
   const summary = useMemo(() => summarize(transactions), [transactions]);
 
   const visible = useMemo(() => {
-    if (!request.data || rangeError) return [];
-    return request.data.filter((item) =>
-      (!type || item.type === type) && (!category || item.category === category) &&
-      (!status || item.status === status) && (min === '' || item.amount >= Number(min)) &&
-      (max === '' || item.amount <= Number(max))
-    ).sort((a, b) => b.date.localeCompare(a.date));
+    if (rangeError || !request.data) return [];
+
+    const matches = request.data.filter((item) => {
+      if (type && item.type !== type) return false;
+      if (category && item.category !== category) return false;
+      if (status && item.status !== status) return false;
+      if (min !== '' && item.amount < Number(min)) return false;
+      if (max !== '' && item.amount > Number(max)) return false;
+      return true;
+    });
+
+    return matches.sort((a, b) => b.date.localeCompare(a.date));
   }, [request.data, rangeError, type, category, status, min, max]);
 
-  function updateFilter(name, value) {
-    const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
+  function updateFilter(event) {
+    const { name, value } = event.target;
+    const next = { ...filters };
+    if (value) next[name] = value;
+    else delete next[name];
     setParams(next, { replace: true });
   }
 
@@ -64,7 +60,7 @@ export default function DashboardPage() {
         </section>
         <div className={styles.filters}>
           <TransactionFilters
-            filters={{ q, type, category, status, min, max }}
+            filters={filters}
             onChange={updateFilter}
             onReset={() => setParams({}, { replace: true })}
             rangeError={rangeError}
